@@ -10,7 +10,7 @@ import requests
 import streamlit as st
 
 st.set_page_config(
-    page_title="Yummy | تتبع الأكل المصري",
+    page_title="Medoelbatal | تتبع الأكل المصري",
     page_icon="🍽️",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -49,7 +49,7 @@ def get_secret(name: str, default: str = "") -> str:
 
 
 GEMINI_API_KEY = get_secret("GEMINI_API_KEY")
-STORAGE_FILE = "yummy_meals.json"
+STORAGE_FILE = "Medoelbatal_meals.json"
 
 EGYPTIAN_FOOD_DB: List[Tuple[str, Dict[str, Any]]] = [
     ("كشري", {"name": "كشري", "unit": "طبق متوسط", "cal": 520, "p": 15, "c": 92, "f": 10}),
@@ -190,16 +190,16 @@ def save_meals(meals: List[Dict[str, Any]]) -> None:
 
 
 def main() -> None:
-    st.title("🍽️ Yummy")
+    st.title("🍽️ Medoelbatal")
     st.caption("حساب شخصي — تتبع الأكل المصري بالوحدات المنزلية")
 
     st.divider()
-    st.subheader("أكلتي إيه النهاردة؟")
+    st.subheader("أكلت إيه النهاردة؟")
     with st.form("meal_form", clear_on_submit=True):
         c1, c2 = st.columns([2, 1])
         with c1:
             raw_text = st.text_area(
-                "اكتبي أكلك بالمصري وبالوحدات المنزلية",
+                "اكتب أكلك بالمصري وبالوحدات المنزلية",
                 placeholder="مثال: رغيف عيش بلدي وفول وطعميتين، أو طبق كشري متوسط",
                 height=90,
             )
